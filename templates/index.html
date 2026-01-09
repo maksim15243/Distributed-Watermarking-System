@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сервис водяных знаков</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #495057;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        input[type="text"], input[type="file"], input[type="number"] {
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        /* Стили для выбора цвета и ползунков */
+        .settings-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        input[type="color"] {
+            border: none;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            padding: 0;
+            background: none;
+        }
+
+        input[type="range"] {
+            flex-grow: 1;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+            button:hover {
+                background-color: #0056b3;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Watermark Master</h2>
+        <form action="/watermark" method="post" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="text">Текст водяного знака:</label>
+                <input type="text" id="text" name="text" placeholder="Например: TOP SECRET" required value="CONFIDENTIAL">
+            </div>
+
+            <div class="form-group">
+                <label>Настройки стиля:</label>
+                <div class="settings-row">
+                    <!-- Выбор цвета -->
+                    <div style="display:flex; flex-direction:column; align-items:center;">
+                        <span style="font-size:12px; margin-bottom:4px;">Цвет</span>
+                        <input type="color" id="color" name="color" value="#ff0000">
+                    </div>
+
+                    <!-- Размер шрифта -->
+                    <div style="display:flex; flex-direction:column; flex-grow:1;">
+                        <span style="font-size:12px; margin-bottom:4px;">Размер текста</span>
+                        <input type="number" name="size" value="60" min="10" max="200">
+                    </div>
+                </div>
+
+                <!-- Прозрачность -->
+                <div style="margin-top:10px;">
+                    <span style="font-size:12px;">Прозрачность (0-255):</span>
+                    <input type="range" name="opacity" min="10" max="255" value="80" oninput="this.nextElementSibling.value = this.value">
+                    <output>80</output>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Изображение:</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+
+            <button type="submit">Обработать</button>
+        </form>
+    </div>
+</body>
+</html>
